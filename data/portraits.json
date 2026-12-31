@@ -1,0 +1,227 @@
+{
+  "abraham-lincoln": {
+    "src": "/portraits/abraham-lincoln.webp",
+    "width": 960,
+    "height": 1237,
+    "artist": "Alexander Gardner",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg"
+  },
+  "ada-lovelace": {
+    "src": "/portraits/ada-lovelace.webp",
+    "width": 957,
+    "height": 1239,
+    "artist": "Antoine Claudet",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Ada_Lovelace_daguerreotype_by_Antoine_Claudet_1843_-_cropped.png"
+  },
+  "akira-kurosawa": {
+    "src": "/portraits/akira-kurosawa.webp",
+    "width": 960,
+    "height": 1608,
+    "artist": "映画の友 (Eiga no tomo)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Akirakurosawa-onthesetof7samurai-1953-page88.jpg"
+  },
+  "amelia-earhart": {
+    "src": "/portraits/amelia-earhart.webp",
+    "width": 689,
+    "height": 926,
+    "artist": "Underwood & Underwood (active 1880 – c. 1950) [1]",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Amelia_Earhart_standing_under_nose_of_her_Lockheed_Model_10-E_Electra,_small_(cropped).jpg"
+  },
+  "b-r-ambedkar": {
+    "src": "/portraits/b-r-ambedkar.webp",
+    "width": 960,
+    "height": 1250,
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Dr._Bhimrao_Ambedkar_(lighting).jpg"
+  },
+  "charlie-chaplin": {
+    "src": "/portraits/charlie-chaplin.webp",
+    "width": 960,
+    "height": 1368,
+    "artist": "Strauss-Peyton Studio",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Charlie_Chaplin_portrait_Getty_1739411952.jpg"
+  },
+  "dadasaheb-phalke": {
+    "src": "/portraits/dadasaheb-phalke.webp",
+    "width": 681,
+    "height": 1211,
+    "artist": "Palaviprabhu at English Wikipedia",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Phalke.jpg"
+  },
+  "dhyan-chand": {
+    "src": "/portraits/dhyan-chand.webp",
+    "width": 211,
+    "height": 350,
+    "artist": "The original uploader was Faizhaider at English Wikipedia .",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Dhyan_Chand_closeup.jpg"
+  },
+  "frida-kahlo": {
+    "src": "/portraits/frida-kahlo.webp",
+    "width": 960,
+    "height": 1440,
+    "artist": "Guillermo Kahlo",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Frida_Kahlo,_by_Guillermo_Kahlo.jpg"
+  },
+  "jamsetji-tata": {
+    "src": "/portraits/jamsetji-tata.webp",
+    "width": 781,
+    "height": 1069,
+    "artist": "Unknown Publisher",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Sir_J._N._Tata_(cropped).jpg"
+  },
+  "jesse-owens": {
+    "src": "/portraits/jesse-owens.webp",
+    "width": 659,
+    "height": 905,
+    "artist": "Acme News Photos",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Jesse_Owens_1936.jpg"
+  },
+  "josephine-baker": {
+    "src": "/portraits/josephine-baker.webp",
+    "width": 540,
+    "height": 756,
+    "artist": "Studio Harcourt",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Baker_Harcourt_1940_2.jpg"
+  },
+  "m-visvesvaraya": {
+    "src": "/portraits/m-visvesvaraya.webp",
+    "width": 440,
+    "height": 550,
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Vishveshvarayya_in_his_30%27s.jpg"
+  },
+  "madam-c-j-walker": {
+    "src": "/portraits/madam-c-j-walker.webp",
+    "width": 960,
+    "height": 1414,
+    "artist": "Addison N. Scurlock / Adam Cuerden",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Madam_C._J._Walker_by_Addison_N._Scurlock.jpg"
+  },
+  "malala-yousafzai": {
+    "src": "/portraits/malala-yousafzai.webp",
+    "width": 960,
+    "height": 1399,
+    "artist": "Jonathan Mazin",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Malala_at_the_2026_Nobel_Peace_Prize_Ceremony_(cropped).jpg"
+  },
+  "maria-montessori": {
+    "src": "/portraits/maria-montessori.webp",
+    "width": 960,
+    "height": 1280,
+    "artist": "Unknown author",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Maria_Montessori_(portrait).jpg"
+  },
+  "marie-curie": {
+    "src": "/portraits/marie-curie.webp",
+    "width": 960,
+    "height": 1305,
+    "artist": "Henri Manuel",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Marie_Curie_c._1920s.jpg"
+  },
+  "nelson-mandela": {
+    "src": "/portraits/nelson-mandela.webp",
+    "width": 960,
+    "height": 1242,
+    "artist": "Kingkongphoto & www.celebrity-photos.com from Laurel",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg"
+  },
+  "nikola-tesla": {
+    "src": "/portraits/nikola-tesla.webp",
+    "width": 940,
+    "height": 1260,
+    "artist": "Napoleon Sarony",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Tesla_circa_1890.jpeg"
+  },
+  "rabindranath-tagore": {
+    "src": "/portraits/rabindranath-tagore.webp",
+    "width": 960,
+    "height": 1253,
+    "artist": "Georges Chevalier",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:1926_Rabindrath_Tagore.jpg"
+  },
+  "sarojini-naidu": {
+    "src": "/portraits/sarojini-naidu.webp",
+    "width": 960,
+    "height": 1280,
+    "artist": "Bibliothèque nationale de France",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "page": "https://commons.wikimedia.org/wiki/File:Sarojini_Naidu_in_1928.jpg"
+  },
+  "srinivasa-ramanujan": {
+    "src": "/portraits/srinivasa-ramanujan.webp",
+    "width": 960,
+    "height": 1280,
+    "artist": "Unknown author",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Srinivasa_Ramanujan-Add._MS_a94_version2_(cropped).jpg"
+  },
+  "tim-berners-lee": {
+    "src": "/portraits/tim-berners-lee.webp",
+    "width": 960,
+    "height": 720,
+    "artist": "Summit",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Tim_Berners-Lee_at_the_2025_Web_Summit_(Cropped).jpg"
+  },
+  "wangari-maathai": {
+    "src": "/portraits/wangari-maathai.webp",
+    "width": 466,
+    "height": 751,
+    "artist": "Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Wangari_Maathai_in_2001.jpg"
+  },
+  "virat-kohli": {
+    "src": "/portraits/virat-kohli.webp",
+    "width": 524,
+    "height": 654,
+    "artist": "Prime Minister's Office",
+    "license": "GODL-India",
+    "licenseUrl": "https://data.gov.in/sites/default/files/Gazette_Notification_OGDL.pdf",
+    "page": "https://commons.wikimedia.org/wiki/File:Virat_Kohli_during_the_India_vs_Aus_4th_Test_match_at_Narendra_Modi_Stadium_on_09_March_2023.jpg"
+  }
+}

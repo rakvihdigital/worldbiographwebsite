@@ -1,0 +1,318 @@
+// Sample content for design review. Replace with the owner's 25 reviewed,
+// rights-cleared profiles before launch.
+import type { Person, Work, Position } from "@/lib/types";
+import credits from "./portraits.json" with { type: "json" };
+
+type Draft = Omit<Person, "id" | "portrait" | "sources" | "updated" | "focal" | "positions" | "works" | "honours"> & {
+  sources: [publisher: string, title: string, url: string][];
+  positions?: Position[];
+  works?: Work[];
+  honours?: Person["honours"];
+  focal?: string;
+};
+
+const w = (year: number, title: string, role: string, medium: string): Work => ({ year, title, role, medium });
+
+const drafts: Draft[] = [
+  {
+    slug: "josephine-baker", name: "Josephine Baker", aliases: ["Freda Josephine McDonald"], born: "1906-06-03", died: "1975-04-12",
+    birthplace: "St. Louis, Missouri", role: "Dancer, singer and Resistance agent", professions: ["performer", "activist"], countries: ["US", "FR"],
+    summary: "The St. Louis dancer who became the toast of 1920s Paris, carried intelligence for the French Resistance, and spoke at the March on Washington.",
+    biography: [
+      { heading: "From St. Louis to Paris", text: ["Freda Josephine McDonald grew up poor in St. Louis and was working as a domestic servant while still a child. Dancing took her to New York, and in 1925 to Paris, where La Revue Nègre made her famous almost overnight.", "Within two years she was headlining the Folies Bergère and appearing in silent film. She became a French citizen in 1937."] },
+      { heading: "War work and civil rights", text: ["During the Second World War she used her celebrity as cover, carrying information for the French Resistance as she toured. France later awarded her the Croix de Guerre and made her a chevalier of the Légion d’honneur.", "In the United States she refused to perform for segregated audiences. On 28 August 1963 she addressed the March on Washington in her French uniform."] },
+    ],
+    timeline: [
+      { date: "1906-06-03", title: "Born in St. Louis, Missouri" }, { date: "1925", title: "Opens in La Revue Nègre in Paris" }, { date: "1937", title: "Becomes a French citizen" },
+      { date: "1963-08-28", title: "Speaks at the March on Washington" }, { date: "1975-04-12", title: "Dies in Paris, days after opening a new show" }, { date: "2021-11-30", title: "Honoured in the Panthéon in Paris" },
+    ],
+    works: [w(1925, "La Revue Nègre", "Dancer", "Stage"), w(1927, "Siren of the Tropics", "Papitou", "Film"), w(1934, "Zouzou", "Zouzou", "Film"), w(1935, "Princesse Tam Tam", "Alwina", "Film")],
+    honours: [{ year: 1961, title: "Chevalier of the Légion d’honneur" }, { year: 2021, title: "Entered the Panthéon" }],
+    sources: [["Wikipedia", "Josephine Baker", "https://en.wikipedia.org/wiki/Josephine_Baker"], ["National Women’s History Museum", "Josephine Baker", "https://www.womenshistory.org/education-resources/biographies/josephine-baker"]],
+  },
+  {
+    slug: "rabindranath-tagore", name: "Rabindranath Tagore", localName: { text: "রবীন্দ্রনাথ ঠাকুর", lang: "bn" }, aliases: ["Gurudev", "Robindronath Thakur"], born: "1861-05-07", died: "1941-08-07",
+    birthplace: "Calcutta, British India", role: "Poet, composer and educator", professions: ["writer", "musician", "educator"], countries: ["IN"],
+    summary: "The Bengali poet who won the 1913 Nobel Prize in Literature, wrote more than two thousand songs, and founded a university under the trees at Santiniketan.",
+    biography: [
+      { heading: "A house full of writers", text: ["Tagore was born into a prominent Calcutta family whose home was a centre of Bengali cultural life. He began writing poetry as a boy and left formal schooling early.", "He went on to write poems, novels, plays, essays and songs, reshaping Bengali literature by bringing it closer to everyday speech."] },
+      { heading: "Gitanjali and the world", text: ["His own English versions of the Gitanjali poems appeared in 1912. The following year he became the first laureate from outside Europe to win the Nobel Prize in Literature.", "He was knighted in 1915 and gave up the title in 1919 in protest at the Jallianwala Bagh massacre."] },
+      { heading: "Santiniketan", text: ["In 1901 he opened a small school at Santiniketan where lessons were held outdoors. It grew into Visva-Bharati, founded as a university in 1921."] },
+    ],
+    timeline: [
+      { date: "1861-05-07", title: "Born in Calcutta" }, { date: "1901", title: "Opens a school at Santiniketan" }, { date: "1912", title: "Gitanjali published in English" }, { date: "1913", title: "Wins the Nobel Prize in Literature" },
+      { date: "1919", title: "Renounces his knighthood" }, { date: "1921", title: "Founds Visva-Bharati" }, { date: "1941-08-07", title: "Dies in Calcutta" },
+    ],
+    works: [w(1910, "Gora", "Author", "Novel"), w(1910, "Gitanjali", "Poet", "Poetry"), w(1911, "Jana Gana Mana", "Lyricist and composer", "Song"), w(1912, "The Post Office", "Playwright", "Play"), w(1916, "The Home and the World", "Author", "Novel")],
+    honours: [{ year: 1913, title: "Nobel Prize in Literature" }],
+    sources: [["The Nobel Prize", "Rabindranath Tagore: Facts", "https://www.nobelprize.org/prizes/literature/1913/tagore/facts/"], ["Wikipedia", "Rabindranath Tagore", "https://en.wikipedia.org/wiki/Rabindranath_Tagore"]],
+  },
+  {
+    slug: "marie-curie", name: "Marie Curie", aliases: ["Maria Skłodowska-Curie", "Maria Salomea Skłodowska", "Madame Curie"], born: "1867-11-07", died: "1934-07-04",
+    birthplace: "Warsaw, Congress Poland", role: "Physicist and chemist", professions: ["scientist"], countries: ["PL", "FR"],
+    summary: "She named radioactivity, discovered polonium and radium, and remains the only person to win Nobel Prizes in two different sciences.",
+    biography: [
+      { heading: "Warsaw to the Sorbonne", text: ["Maria Skłodowska studied in secret at Warsaw’s Flying University, because women could not enrol at the official one. She worked as a governess to support her sister’s medical studies, then followed her to Paris in 1891.", "In 1895 she married the physicist Pierre Curie, who set aside his own research to join hers."] },
+      { heading: "Polonium and radium", text: ["Working with tonnes of pitchblende in a leaking shed, the Curies announced two new elements in 1898. They shared the 1903 Nobel Prize in Physics with Henri Becquerel.", "After Pierre’s death in 1906 she took over his teaching post and became the first woman to teach at the Sorbonne. A second Nobel, in Chemistry, followed in 1911."] },
+      { heading: "X-rays at the front", text: ["In the First World War she equipped vehicles with X-ray apparatus and trained women to operate them. She died in 1934 of aplastic anaemia, probably caused by long exposure to radiation."] },
+    ],
+    timeline: [
+      { date: "1867-11-07", title: "Born in Warsaw" }, { date: "1891", title: "Moves to Paris to study" }, { date: "1898", title: "Announces polonium and radium" }, { date: "1903", title: "Shares the Nobel Prize in Physics" },
+      { date: "1911", title: "Wins the Nobel Prize in Chemistry" }, { date: "1934-07-04", title: "Dies in Passy, France" }, { date: "1995", title: "Reburied in the Panthéon" },
+    ],
+    honours: [{ year: 1903, title: "Nobel Prize in Physics" }, { year: 1911, title: "Nobel Prize in Chemistry" }],
+    sources: [["The Nobel Prize", "Marie Curie: Facts", "https://www.nobelprize.org/prizes/physics/1903/marie-curie/facts/"], ["Wikipedia", "Marie Curie", "https://en.wikipedia.org/wiki/Marie_Curie"]],
+  },
+  {
+    slug: "charlie-chaplin", name: "Charlie Chaplin", aliases: ["Sir Charles Spencer Chaplin", "The Tramp"], born: "1889-04-16", died: "1977-12-25",
+    birthplace: "London, England", role: "Actor, director and composer", professions: ["performer", "filmmaker"], countries: ["GB", "US"],
+    summary: "From a London workhouse to the most recognised face in the world: the comedian who wrote, directed, scored and starred in his own films.",
+    biography: [
+      { heading: "Music halls and the Tramp", text: ["Chaplin’s London childhood included spells in the workhouse. He was performing professionally as a boy and toured the United States with Fred Karno’s comedy company.", "His first film was released in February 1914. The Tramp, with bowler hat and cane, reached audiences the same month."] },
+      { heading: "His own studio", text: ["In 1919 he co-founded United Artists with Mary Pickford, Douglas Fairbanks and D. W. Griffith, which gave him control of his work. The Gold Rush, City Lights and Modern Times followed.", "The Great Dictator, released in 1940, was his first full talking picture."] },
+      { heading: "Exile and return", text: ["Accused of communist sympathies, he lost his re-entry permit to the United States in 1952 and settled in Switzerland. He returned in 1972 to accept an honorary Academy Award."] },
+    ],
+    timeline: [
+      { date: "1889-04-16", title: "Born in London" }, { date: "1914-02", title: "First film, Making a Living, is released" }, { date: "1919", title: "Co-founds United Artists" }, { date: "1940", title: "Releases The Great Dictator" },
+      { date: "1952", title: "Settles in Switzerland" }, { date: "1975", title: "Knighted by Queen Elizabeth II" }, { date: "1977-12-25", title: "Dies at home in Switzerland" },
+    ],
+    works: [w(1921, "The Kid", "Director, writer, the Tramp", "Film"), w(1925, "The Gold Rush", "Director, writer, the Lone Prospector", "Film"), w(1931, "City Lights", "Director, writer, the Tramp", "Film"), w(1936, "Modern Times", "Director, writer, a factory worker", "Film"), w(1940, "The Great Dictator", "Director, writer, dual lead", "Film"), w(1952, "Limelight", "Director, writer, Calvero", "Film")],
+    honours: [{ year: 1972, title: "Honorary Academy Award" }, { year: 1973, title: "Academy Award, Original Dramatic Score, for Limelight" }],
+    sources: [["Wikipedia", "Charlie Chaplin", "https://en.wikipedia.org/wiki/Charlie_Chaplin"]],
+  },
+  {
+    slug: "b-r-ambedkar", name: "B. R. Ambedkar", localName: { text: "भीमराव रामजी आंबेडकर", lang: "mr" }, aliases: ["Babasaheb", "Bhimrao Ramji Ambedkar", "Dr Ambedkar"], born: "1891-04-14", died: "1956-12-06",
+    birthplace: "Mhow, British India", role: "Jurist, economist and politician", professions: ["politician", "activist", "writer"], countries: ["IN"],
+    summary: "The jurist who chaired the committee that drafted India’s Constitution, and who spent his life fighting caste discrimination.",
+    biography: [
+      { heading: "Education against the odds", text: ["Born into the Mahar caste, then treated as untouchable, Ambedkar was made to sit apart from other pupils at school. He went on to earn doctorates from Columbia University and the London School of Economics.", "In 1927 he led the Mahad Satyagraha, asserting the right of Dalits to draw water from a public tank."] },
+      { heading: "The Constitution", text: ["Independent India’s first law minister, he chaired the Drafting Committee of the Constituent Assembly. The Constitution was adopted on 26 November 1949 and outlawed untouchability.", "He resigned from the cabinet in 1951 when the Hindu Code Bill stalled."] },
+      { heading: "Final years", text: ["On 14 October 1956 he converted to Buddhism in Nagpur with hundreds of thousands of followers. He died less than two months later."] },
+    ],
+    timeline: [
+      { date: "1891-04-14", title: "Born in Mhow" }, { date: "1927", title: "Leads the Mahad Satyagraha" }, { date: "1936", title: "Publishes Annihilation of Caste" }, { date: "1947-08", title: "Appointed law minister and Drafting Committee chair" },
+      { date: "1949-11-26", title: "Constitution of India adopted" }, { date: "1956-10-14", title: "Converts to Buddhism in Nagpur" }, { date: "1956-12-06", title: "Dies in Delhi" },
+    ],
+    positions: [{ office: "Minister of Law and Justice", jurisdiction: "India", start: "1947", end: "1951" }, { office: "Chairman, Constitution Drafting Committee", jurisdiction: "Constituent Assembly of India", start: "1947", end: "1950" }, { office: "Member, Rajya Sabha", jurisdiction: "India", start: "1952", end: "1956" }],
+    works: [w(1936, "Annihilation of Caste", "Author", "Book"), w(1957, "The Buddha and His Dhamma", "Author", "Book")],
+    honours: [{ year: 1990, title: "Bharat Ratna (posthumous)" }],
+    sources: [["Wikipedia", "B. R. Ambedkar", "https://en.wikipedia.org/wiki/B._R._Ambedkar"]],
+  },
+  {
+    slug: "nelson-mandela", name: "Nelson Mandela", aliases: ["Madiba", "Rolihlahla Mandela"], born: "1918-07-18", died: "2013-12-05",
+    birthplace: "Mvezo, South Africa", role: "President and anti-apartheid leader", professions: ["politician", "activist"], countries: ["ZA"],
+    summary: "He spent 27 years in prison for opposing apartheid, then became South Africa’s first democratically elected president.",
+    biography: [
+      { heading: "Law and resistance", text: ["Mandela trained as a lawyer in Johannesburg and, with Oliver Tambo, opened a law firm that served Black clients under apartheid. He joined the African National Congress and helped to found its Youth League.", "After the Sharpeville massacre in 1960 he turned to armed resistance. At the Rivonia Trial in 1964 he was sentenced to life imprisonment."] },
+      { heading: "Release and presidency", text: ["He walked free on 11 February 1990 and led the negotiations that ended white minority rule. South Africa’s first fully democratic election, in 1994, made him president.", "He served one term, backed the Truth and Reconciliation Commission, and stepped down in 1999."] },
+    ],
+    timeline: [
+      { date: "1918-07-18", title: "Born in Mvezo" }, { date: "1944", title: "Helps found the ANC Youth League" }, { date: "1964-06-12", title: "Sentenced to life imprisonment" }, { date: "1990-02-11", title: "Released from prison" },
+      { date: "1993", title: "Shares the Nobel Peace Prize" }, { date: "1994-05-10", title: "Inaugurated as president" }, { date: "2013-12-05", title: "Dies in Johannesburg" },
+    ],
+    positions: [{ office: "President of the African National Congress", jurisdiction: "South Africa", party: "African National Congress", start: "1991", end: "1997" }, { office: "President of South Africa", jurisdiction: "South Africa", party: "African National Congress", start: "1994-05-10", end: "1999-06" }],
+    works: [w(1994, "Long Walk to Freedom", "Author", "Book")],
+    honours: [{ year: 1993, title: "Nobel Peace Prize, with F. W. de Klerk" }],
+    sources: [["The Nobel Prize", "Nelson Mandela: Facts", "https://www.nobelprize.org/prizes/peace/1993/mandela/facts/"], ["Nelson Mandela Foundation", "Biography", "https://www.nelsonmandela.org/biography"]],
+  },
+  {
+    slug: "malala-yousafzai", name: "Malala Yousafzai", localName: { text: "ملاله یوسفزۍ", lang: "ps" }, aliases: ["Malala"], born: "1997-07-12",
+    birthplace: "Mingora, Pakistan", role: "Education activist", professions: ["activist", "writer"], countries: ["PK", "GB"],
+    summary: "She campaigned for girls’ schooling in Pakistan’s Swat Valley, survived a Taliban attack at 15, and became the youngest Nobel laureate.",
+    biography: [
+      { heading: "A blog from Swat", text: ["In 2009, aged 11, she began writing a diary for BBC Urdu under a pseudonym, describing life as the Taliban restricted girls’ education. She was soon speaking publicly under her own name.", "On 9 October 2012 a gunman shot her on her school bus. She was flown to Birmingham in England for treatment and recovered there."] },
+      { heading: "Malala Fund", text: ["With her father, Ziauddin, she set up Malala Fund to support girls’ secondary education. In 2014, at 17, she shared the Nobel Peace Prize with Kailash Satyarthi.", "She graduated from the University of Oxford in 2020."] },
+    ],
+    timeline: [{ date: "1997-07-12", title: "Born in Mingora" }, { date: "2009", title: "Writes a diary for BBC Urdu" }, { date: "2012-10-09", title: "Survives an assassination attempt" }, { date: "2014", title: "Shares the Nobel Peace Prize" }, { date: "2020", title: "Graduates from Oxford" }],
+    works: [w(2013, "I Am Malala", "Co-author", "Book")],
+    honours: [{ year: 2014, title: "Nobel Peace Prize, with Kailash Satyarthi" }],
+    sources: [["The Nobel Prize", "Malala Yousafzai: Facts", "https://www.nobelprize.org/prizes/peace/2014/yousafzai/facts/"], ["Malala Fund", "Malala’s story", "https://malala.org/malalas-story"]],
+  },
+  {
+    slug: "ada-lovelace", name: "Ada Lovelace", aliases: ["Augusta Ada King", "Countess of Lovelace", "Ada Byron"], born: "1815-12-10", died: "1852-11-27",
+    birthplace: "London, England", role: "Mathematician and writer", professions: ["scientist", "writer"], countries: ["GB"],
+    summary: "In 1843 she published an algorithm for a machine that had not been built, and saw that computers could work with more than numbers.",
+    biography: [{ heading: "Notes on an engine", text: ["The daughter of Lord Byron and Annabella Milbanke, Ada was taught mathematics from childhood. At 17 she met Charles Babbage, who was designing calculating machines.", "In 1843 she translated a paper on his Analytical Engine and added notes longer than the original. Note G sets out how the engine could compute Bernoulli numbers, and is often described as the first published computer program."] }],
+    timeline: [{ date: "1815-12-10", title: "Born in London" }, { date: "1833", title: "Meets Charles Babbage" }, { date: "1835", title: "Marries William King" }, { date: "1843", title: "Publishes her notes on the Analytical Engine" }, { date: "1852-11-27", title: "Dies in London, aged 36" }],
+    works: [w(1843, "Notes on the Analytical Engine", "Translator and author", "Paper")],
+    sources: [["Computer History Museum", "Ada Lovelace", "https://www.computerhistory.org/babbage/adalovelace/"], ["Wikipedia", "Ada Lovelace", "https://en.wikipedia.org/wiki/Ada_Lovelace"]],
+  },
+  {
+    slug: "frida-kahlo", name: "Frida Kahlo", aliases: ["Magdalena Carmen Frida Kahlo y Calderón"], born: "1907-07-06", died: "1954-07-13",
+    birthplace: "Coyoacán, Mexico City", role: "Painter", professions: ["artist"], countries: ["MX"],
+    summary: "She painted her own life in unsparing colour, from the bus accident that shaped it to the identity she built around it.",
+    biography: [{ heading: "Painting from bed", text: ["Kahlo planned to study medicine. In September 1925 a bus crash broke her spine and pelvis, and she took up painting during the long recovery.", "She married the muralist Diego Rivera in 1929; they divorced and remarried in 1940. The Louvre’s purchase of The Frame made her the first twentieth-century Mexican artist in a major international museum.", "Her first solo exhibition in Mexico opened in 1953. Forbidden to leave her bed, she had it carried to the gallery."] }],
+    timeline: [{ date: "1907-07-06", title: "Born in Coyoacán" }, { date: "1925-09-17", title: "Injured in a bus accident" }, { date: "1929", title: "Marries Diego Rivera" }, { date: "1939", title: "Paints The Two Fridas" }, { date: "1953", title: "First solo exhibition in Mexico" }, { date: "1954-07-13", title: "Dies in Coyoacán" }],
+    works: [w(1932, "Henry Ford Hospital", "Painter", "Painting"), w(1939, "The Two Fridas", "Painter", "Painting"), w(1940, "Self-Portrait with Thorn Necklace and Hummingbird", "Painter", "Painting"), w(1944, "The Broken Column", "Painter", "Painting")],
+    sources: [["Wikipedia", "Frida Kahlo", "https://en.wikipedia.org/wiki/Frida_Kahlo"]],
+  },
+  {
+    slug: "nikola-tesla", name: "Nikola Tesla", localName: { text: "Никола Тесла", lang: "sr" }, aliases: [], born: "1856-07-10", died: "1943-01-07",
+    birthplace: "Smiljan, Austrian Empire", role: "Engineer and inventor", professions: ["engineer", "scientist"], countries: ["RS", "US"],
+    summary: "His alternating-current motor helped to electrify the world. He died alone in a New York hotel room, holding hundreds of patents.",
+    biography: [{ heading: "The current that won", text: ["Tesla arrived in New York in 1884 and worked briefly for Thomas Edison. In 1888 George Westinghouse licensed his patents for an alternating-current motor and power system.", "Westinghouse lit the 1893 World’s Columbian Exposition in Chicago with alternating current. Tesla’s later plan for wireless transmission from Wardenclyffe Tower lost its funding and was abandoned."] }],
+    timeline: [{ date: "1856-07-10", title: "Born in Smiljan" }, { date: "1884", title: "Emigrates to the United States" }, { date: "1888", title: "Licenses AC motor patents to Westinghouse" }, { date: "1891", title: "Becomes a United States citizen" }, { date: "1901", title: "Begins Wardenclyffe Tower" }, { date: "1943-01-07", title: "Dies in New York" }],
+    honours: [{ year: 1916, title: "AIEE Edison Medal" }],
+    sources: [["Tesla Memorial Society of New York", "Biography", "https://www.teslasociety.com/biography.htm"], ["Wikipedia", "Nikola Tesla", "https://en.wikipedia.org/wiki/Nikola_Tesla"]],
+  },
+  {
+    slug: "amelia-earhart", name: "Amelia Earhart", aliases: ["Amelia Mary Earhart", "Lady Lindy"], born: "1897-07-24", died: "1939-01-05",
+    birthplace: "Atchison, Kansas", role: "Aviator and author", professions: ["aviator", "writer"], countries: ["US"],
+    summary: "The first woman to fly solo across the Atlantic. She vanished over the Pacific in 1937 while attempting to circle the globe.",
+    biography: [{ heading: "Across the Atlantic", text: ["Earhart bought her first aeroplane in 1921. On 20 May 1932 she took off from Newfoundland and landed in Northern Ireland the next day, the first woman to fly the Atlantic alone.", "She helped to found the Ninety-Nines, an organisation for women pilots, and became its first president."] }, { heading: "The last flight", text: ["On 2 July 1937 she and navigator Fred Noonan left Lae, New Guinea, for Howland Island and never arrived. The date of death shown here, 5 January 1939, is the day a court declared her dead."] }],
+    timeline: [{ date: "1897-07-24", title: "Born in Atchison, Kansas" }, { date: "1932-05-20", title: "Begins her solo Atlantic flight" }, { date: "1935-01", title: "Flies solo from Hawaii to California" }, { date: "1937-07-02", title: "Disappears near Howland Island" }, { date: "1939-01-05", title: "Declared legally dead" }],
+    works: [w(1928, "20 Hrs. 40 Min.", "Author", "Book"), w(1932, "The Fun of It", "Author", "Book")],
+    honours: [{ year: 1932, title: "Distinguished Flying Cross (United States)" }],
+    sources: [["The Ninety-Nines", "Amelia Earhart", "https://www.ninety-nines.org/"], ["Wikipedia", "Amelia Earhart", "https://en.wikipedia.org/wiki/Amelia_Earhart"]],
+  },
+  {
+    slug: "srinivasa-ramanujan", name: "Srinivasa Ramanujan", localName: { text: "ஸ்ரீனிவாச ராமானுஜன்", lang: "ta" }, aliases: ["Srinivasa Ramanujan Aiyangar"], born: "1887-12-22", died: "1920-04-26",
+    birthplace: "Erode, British India", role: "Mathematician", professions: ["scientist"], countries: ["IN"],
+    summary: "A clerk in Madras posted his theorems to Cambridge. Mathematicians are still working through the notebooks he left at 32.",
+    biography: [{ heading: "A letter to Hardy", text: ["Largely self-taught, Ramanujan was working as a clerk at the Madras Port Trust when he wrote to the Cambridge mathematician G. H. Hardy in January 1913. Hardy recognised the results as the work of a mathematician of the highest class.", "Ramanujan reached Cambridge in 1914. In 1918 he was elected a Fellow of the Royal Society and a Fellow of Trinity College. Poor health sent him home to India in 1919, and he died the following year."] }],
+    timeline: [{ date: "1887-12-22", title: "Born in Erode" }, { date: "1913-01", title: "Writes to G. H. Hardy" }, { date: "1914", title: "Arrives in Cambridge" }, { date: "1918", title: "Elected a Fellow of the Royal Society" }, { date: "1920-04-26", title: "Dies, aged 32" }],
+    honours: [{ year: 1918, title: "Fellow of the Royal Society" }],
+    sources: [["MacTutor, University of St Andrews", "Srinivasa Aiyangar Ramanujan", "https://mathshistory.st-andrews.ac.uk/Biographies/Ramanujan/"], ["Wikipedia", "Srinivasa Ramanujan", "https://en.wikipedia.org/wiki/Srinivasa_Ramanujan"]],
+  },
+  {
+    slug: "sarojini-naidu", name: "Sarojini Naidu", localName: { text: "সরোজিনী নাইডু", lang: "bn" }, aliases: ["Nightingale of India", "Sarojini Chattopadhyay"], born: "1879-02-13", died: "1949-03-02",
+    birthplace: "Hyderabad, British India", role: "Poet and political leader", professions: ["politician", "writer", "activist"], countries: ["IN"],
+    summary: "A published poet by her twenties, she led the Indian National Congress and became one of the first women to govern an Indian state.",
+    biography: [{ heading: "Verse and politics", text: ["Naidu studied in London and Cambridge, and published her first major collection, The Golden Threshold, in 1905. Her lyric verse earned her the name Nightingale of India.", "In 1925 she became the first Indian woman to preside over the Indian National Congress. She took a leading part in the 1930 Salt Satyagraha at Dharasana and was imprisoned several times. After independence she governed the United Provinces until her death."] }],
+    timeline: [{ date: "1879-02-13", title: "Born in Hyderabad" }, { date: "1905", title: "Publishes The Golden Threshold" }, { date: "1925", title: "Presides over the Indian National Congress" }, { date: "1930-05", title: "Leads the Dharasana Satyagraha" }, { date: "1947-08-15", title: "Becomes Governor of the United Provinces" }, { date: "1949-03-02", title: "Dies in Lucknow" }],
+    positions: [{ office: "President, Indian National Congress", jurisdiction: "India", party: "Indian National Congress", start: "1925", end: "1926" }, { office: "Governor of the United Provinces", jurisdiction: "India", start: "1947-08-15", end: "1949-03-02" }],
+    works: [w(1905, "The Golden Threshold", "Poet", "Poetry"), w(1912, "The Bird of Time", "Poet", "Poetry"), w(1917, "The Broken Wing", "Poet", "Poetry")],
+    sources: [["Wikipedia", "Sarojini Naidu", "https://en.wikipedia.org/wiki/Sarojini_Naidu"]],
+  },
+  {
+    slug: "m-visvesvaraya", name: "M. Visvesvaraya", localName: { text: "ಮೋಕ್ಷಗುಂಡಂ ವಿಶ್ವೇಶ್ವರಯ್ಯ", lang: "kn" }, aliases: ["Sir MV", "Mokshagundam Visvesvaraya", "Sir M. Visvesvaraya"], born: "1861-09-15", died: "1962-04-14",
+    birthplace: "Muddenahalli, Mysore", role: "Engineer and Diwan of Mysore", professions: ["engineer", "politician"], countries: ["IN"],
+    summary: "The engineer behind the Krishna Raja Sagara dam, and the Diwan who set out to industrialise Mysore. India marks Engineers’ Day on his birthday.",
+    biography: [{ heading: "Water and power", text: ["Visvesvaraya trained at the College of Engineering in Poona and designed automatic floodgates first installed near Poona in 1903. He later served as chief engineer of Mysore, where he directed the Krishna Raja Sagara dam across the Kaveri."] }, { heading: "Diwan of Mysore", text: ["As Diwan from 1912 he promoted schools, banks and industry, and supported the founding of the University of Mysore in 1916. He received the Bharat Ratna in 1955 and lived to be 100.", "Some records give his birth year as 1860. This profile uses 1861, the date celebrated officially."] }],
+    timeline: [{ date: "1861-09-15", title: "Born in Muddenahalli" }, { date: "1903", title: "Automatic floodgates installed near Poona" }, { date: "1912", title: "Appointed Diwan of Mysore" }, { date: "1916", title: "University of Mysore founded" }, { date: "1955", title: "Receives the Bharat Ratna" }, { date: "1962-04-14", title: "Dies in Bangalore" }],
+    positions: [{ office: "Diwan of Mysore", jurisdiction: "Kingdom of Mysore", start: "1912", end: "1918" }],
+    works: [w(1934, "Planned Economy for India", "Author", "Book")],
+    honours: [{ year: 1955, title: "Bharat Ratna" }],
+    sources: [["Wikipedia", "M. Visvesvaraya", "https://en.wikipedia.org/wiki/M._Visvesvaraya"]],
+  },
+  {
+    slug: "dadasaheb-phalke", name: "Dadasaheb Phalke", localName: { text: "दादासाहेब फाळके", lang: "mr" }, aliases: ["Dhundiraj Govind Phalke", "Father of Indian cinema"], born: "1870-04-30", died: "1944-02-16",
+    birthplace: "Trimbak, British India", role: "Film director and producer", professions: ["filmmaker"], countries: ["IN"],
+    summary: "He pawned his belongings to make Raja Harishchandra, India’s first full-length feature film, released in Bombay in 1913.",
+    biography: [{ heading: "The first feature", text: ["Phalke had worked as a photographer and printer when a screening of The Life of Christ persuaded him to make films on Indian subjects. He travelled to London in 1912 to learn the craft and buy a camera.", "Raja Harishchandra opened in Bombay on 3 May 1913. He went on to make dozens of features and short films. India’s highest film honour, the Dadasaheb Phalke Award, was created in his name in 1969."] }],
+    timeline: [{ date: "1870-04-30", title: "Born in Trimbak" }, { date: "1912", title: "Learns filmmaking in London" }, { date: "1913-05-03", title: "Releases Raja Harishchandra" }, { date: "1944-02-16", title: "Dies in Nashik" }, { date: "1969", title: "Dadasaheb Phalke Award established" }],
+    works: [w(1913, "Raja Harishchandra", "Director, producer, writer", "Film"), w(1913, "Mohini Bhasmasur", "Director, producer", "Film"), w(1917, "Lanka Dahan", "Director, producer", "Film"), w(1918, "Shri Krishna Janma", "Director, producer", "Film")],
+    sources: [["Wikipedia", "Dadasaheb Phalke", "https://en.wikipedia.org/wiki/Dadasaheb_Phalke"]],
+  },
+  {
+    slug: "abraham-lincoln", name: "Abraham Lincoln", aliases: ["Honest Abe", "The Great Emancipator"], born: "1809-02-12", died: "1865-04-15",
+    birthplace: "Hodgenville, Kentucky", role: "16th President of the United States", professions: ["politician"], countries: ["US"],
+    summary: "A self-taught lawyer from the frontier who led the Union through civil war and issued the Emancipation Proclamation.",
+    biography: [{ heading: "Frontier lawyer", text: ["Born in a log cabin in Kentucky, Lincoln had little formal schooling. He taught himself law, sat in the Illinois legislature and served one term in Congress before his debates with Stephen Douglas made him a national figure."] }, { heading: "War president", text: ["He was inaugurated in March 1861; the Civil War began the following month. He issued the final Emancipation Proclamation on 1 January 1863 and delivered the Gettysburg Address that November.", "John Wilkes Booth shot him at Ford’s Theatre on 14 April 1865. He died the next morning."] }],
+    timeline: [{ date: "1809-02-12", title: "Born in Kentucky" }, { date: "1860-11", title: "Elected president" }, { date: "1863-01-01", title: "Issues the Emancipation Proclamation" }, { date: "1863-11-19", title: "Delivers the Gettysburg Address" }, { date: "1865-04-15", title: "Dies after being shot in Washington" }],
+    positions: [{ office: "Member, House of Representatives, Illinois 7th", jurisdiction: "United States", party: "Whig", start: "1847", end: "1849" }, { office: "President of the United States", jurisdiction: "United States", party: "Republican", start: "1861-03-04", end: "1865-04-15" }],
+    sources: [["Wikipedia", "Abraham Lincoln", "https://en.wikipedia.org/wiki/Abraham_Lincoln"]],
+  },
+  {
+    slug: "jesse-owens", name: "Jesse Owens", aliases: ["James Cleveland Owens", "Buckeye Bullet"], born: "1913-09-12", died: "1980-03-31",
+    birthplace: "Oakville, Alabama", role: "Sprinter and long jumper", professions: ["athlete"], countries: ["US"],
+    summary: "Four gold medals at the 1936 Berlin Olympics, won in front of a regime that had staged the Games to prove him inferior.",
+    biography: [{ heading: "Ann Arbor, then Berlin", text: ["On 25 May 1935, competing for Ohio State University, Owens set or equalled four world records in less than an hour.", "At the 1936 Olympics he won the 100 metres, 200 metres, long jump and 4 × 100 metres relay. His long jump world record, set in 1935, stood for 25 years."] }],
+    timeline: [{ date: "1913-09-12", title: "Born in Oakville, Alabama" }, { date: "1935-05-25", title: "Sets or equals four world records in an afternoon" }, { date: "1936-08", title: "Wins four Olympic gold medals in Berlin" }, { date: "1976", title: "Receives the Presidential Medal of Freedom" }, { date: "1980-03-31", title: "Dies in Tucson, Arizona" }],
+    honours: [{ year: 1936, title: "Four Olympic gold medals, Berlin" }, { year: 1976, title: "Presidential Medal of Freedom" }],
+    sources: [["Wikipedia", "Jesse Owens", "https://en.wikipedia.org/wiki/Jesse_Owens"]],
+  },
+  {
+    slug: "madam-c-j-walker", name: "Madam C. J. Walker", aliases: ["Sarah Breedlove"], born: "1867-12-23", died: "1919-05-25",
+    birthplace: "Delta, Louisiana", role: "Entrepreneur and philanthropist", professions: ["entrepreneur", "activist"], countries: ["US"],
+    summary: "Born to parents who had been enslaved, she built a national hair-care company and gave thousands of Black women an income of their own.",
+    biography: [{ heading: "A business of her own", text: ["Sarah Breedlove was orphaned at seven and widowed at 20. After years as a laundress she began selling hair preparations, taking the name Madam C. J. Walker after her marriage in 1906.", "She moved the company to Indianapolis in 1910, built a factory and trained a sales force of thousands. She funded scholarships and the NAACP’s anti-lynching campaign."] }],
+    timeline: [{ date: "1867-12-23", title: "Born in Delta, Louisiana" }, { date: "1906", title: "Launches her own hair-care line" }, { date: "1910", title: "Moves the company to Indianapolis" }, { date: "1917", title: "Holds a national convention of Walker agents" }, { date: "1919-05-25", title: "Dies in Irvington, New York" }],
+    sources: [["National Women’s History Museum", "Madam C. J. Walker", "https://www.womenshistory.org/education-resources/biographies/madam-cj-walker"], ["Wikipedia", "Madam C. J. Walker", "https://en.wikipedia.org/wiki/Madam_C._J._Walker"]],
+  },
+  {
+    slug: "dhyan-chand", name: "Dhyan Chand", localName: { text: "ध्यानचंद", lang: "hi" }, aliases: ["Major Dhyan Chand", "The Wizard"], born: "1905-08-29", died: "1979-12-03",
+    birthplace: "Allahabad, British India", role: "Field hockey player", professions: ["athlete"], countries: ["IN"],
+    summary: "Three Olympic golds in three Games. India celebrates National Sports Day on the birthday of the player they called the Wizard.",
+    biography: [{ heading: "Three Games, three golds", text: ["Dhyan Chand joined the army at 16 and learned his hockey there. He was top scorer in Amsterdam in 1928, when India won its first Olympic hockey gold, and won again in Los Angeles in 1932.", "He captained the side in Berlin in 1936, where India beat Germany 8–1 in the final. He retired from the army as a major in 1956."] }],
+    timeline: [{ date: "1905-08-29", title: "Born in Allahabad" }, { date: "1928", title: "Wins Olympic gold in Amsterdam" }, { date: "1932", title: "Wins Olympic gold in Los Angeles" }, { date: "1936-08-15", title: "Captains India to gold in Berlin" }, { date: "1956", title: "Receives the Padma Bhushan" }, { date: "1979-12-03", title: "Dies in Delhi" }],
+    works: [w(1952, "Goal!", "Author", "Book")],
+    honours: [{ year: 1928, title: "Olympic gold, Amsterdam" }, { year: 1932, title: "Olympic gold, Los Angeles" }, { year: 1936, title: "Olympic gold, Berlin" }, { year: 1956, title: "Padma Bhushan" }],
+    sources: [["Wikipedia", "Dhyan Chand", "https://en.wikipedia.org/wiki/Dhyan_Chand"]],
+  },
+  {
+    slug: "maria-montessori", name: "Maria Montessori", aliases: ["Maria Tecla Artemisia Montessori"], born: "1870-08-31", died: "1952-05-06",
+    birthplace: "Chiaravalle, Italy", role: "Physician and educator", professions: ["educator", "scientist"], countries: ["IT"],
+    summary: "A doctor who watched how children learn, and turned what she saw into a method now used in classrooms around the world.",
+    biography: [{ heading: "The Children’s House", text: ["Montessori graduated in medicine from the University of Rome in 1896, among the first women in Italy to do so. Work with children in psychiatric clinics led her to education.", "In 1907 she opened the first Casa dei Bambini in Rome’s San Lorenzo district. Schools using her method spread quickly through Europe and the United States.", "She spent much of the Second World War in India, training more than a thousand teachers."] }],
+    timeline: [{ date: "1870-08-31", title: "Born in Chiaravalle" }, { date: "1896", title: "Graduates in medicine" }, { date: "1907-01-06", title: "Opens the first Casa dei Bambini" }, { date: "1939", title: "Travels to India to train teachers" }, { date: "1952-05-06", title: "Dies in Noordwijk aan Zee, Netherlands" }],
+    works: [w(1909, "The Montessori Method", "Author", "Book"), w(1949, "The Absorbent Mind", "Author", "Book")],
+    sources: [["Association Montessori Internationale", "Biography of Maria Montessori", "https://montessori-ami.org/resource-library/facts/biography-maria-montessori"], ["Wikipedia", "Maria Montessori", "https://en.wikipedia.org/wiki/Maria_Montessori"]],
+  },
+  {
+    slug: "jamsetji-tata", name: "Jamsetji Tata", localName: { text: "જમશેદજી ટાટા", lang: "gu" }, aliases: ["Jamsetji Nusserwanji Tata", "Father of Indian industry"], born: "1839-03-03", died: "1904-05-19",
+    birthplace: "Navsari, British India", role: "Industrialist", professions: ["entrepreneur"], countries: ["IN"],
+    summary: "The founder of the Tata Group planned a steelworks, a science institute and a hydroelectric company. All three were built after his death.",
+    biography: [{ heading: "Four ambitions", text: ["Tata started a trading company in 1868 and moved into cotton mills, opening the Empress Mills in Nagpur in 1877. He set himself four goals: an iron and steel company, a world-class learning institution, a hotel and a hydroelectric plant.", "Only the hotel, the Taj Mahal in Bombay, opened in his lifetime, in 1903. Tata Steel, the Indian Institute of Science and Tata Power followed."] }],
+    timeline: [{ date: "1839-03-03", title: "Born in Navsari" }, { date: "1868", title: "Founds a trading company" }, { date: "1877-01-01", title: "Opens the Empress Mills" }, { date: "1903-12", title: "Opens the Taj Mahal hotel in Bombay" }, { date: "1904-05-19", title: "Dies in Bad Nauheim, Germany" }],
+    sources: [["Tata Group", "Our heritage", "https://www.tata.com/about-us/tata-group-our-heritage"], ["Wikipedia", "Jamsetji Tata", "https://en.wikipedia.org/wiki/Jamsetji_Tata"]],
+  },
+  {
+    slug: "wangari-maathai", name: "Wangari Maathai", aliases: ["Wangarĩ Muta Maathai"], born: "1940-04-01", died: "2011-09-25",
+    birthplace: "Ihithe, Kenya", role: "Environmentalist and politician", professions: ["activist", "politician", "scientist"], countries: ["KE"],
+    summary: "She started by planting trees with rural women. The Green Belt Movement grew to tens of millions of them, and a Nobel Peace Prize.",
+    biography: [{ heading: "The Green Belt Movement", text: ["Maathai studied biology in the United States and in 1971 earned a doctorate from the University of Nairobi, a first for a woman in East and Central Africa.", "In 1977 she founded the Green Belt Movement, which paid women to raise and plant seedlings. Her campaigns against land grabbing led to beatings and arrest. She entered parliament in 2002 and served as an assistant minister for the environment."] }],
+    timeline: [{ date: "1940-04-01", title: "Born in Ihithe" }, { date: "1971", title: "Earns a doctorate in Nairobi" }, { date: "1977", title: "Founds the Green Belt Movement" }, { date: "2002-12", title: "Elected to parliament" }, { date: "2004", title: "Wins the Nobel Peace Prize" }, { date: "2011-09-25", title: "Dies in Nairobi" }],
+    positions: [{ office: "Member of Parliament, Tetu", jurisdiction: "Kenya", start: "2003", end: "2007" }],
+    works: [w(2006, "Unbowed", "Author", "Book")],
+    honours: [{ year: 2004, title: "Nobel Peace Prize" }],
+    sources: [["The Nobel Prize", "Wangari Maathai: Facts", "https://www.nobelprize.org/prizes/peace/2004/maathai/facts/"], ["The Green Belt Movement", "Wangari Maathai", "https://www.greenbeltmovement.org/wangari-maathai"]],
+  },
+  {
+    slug: "akira-kurosawa", name: "Akira Kurosawa", localName: { text: "黒澤 明", lang: "ja" }, aliases: ["Kurosawa Akira"], born: "1910-03-23", died: "1998-09-06",
+    birthplace: "Tokyo, Japan", role: "Film director and screenwriter", professions: ["filmmaker"], countries: ["JP"],
+    summary: "Rashomon opened the West to Japanese cinema. Seven Samurai gave action films a grammar they still use.",
+    biography: [{ heading: "Rashomon and after", text: ["Kurosawa trained as a painter before joining a film studio as an assistant director in 1936. He directed his first feature, Sanshiro Sugata, in 1943.", "Rashomon won the Golden Lion at Venice in 1951. Seven Samurai, Throne of Blood and Yojimbo followed, many with the actor Toshiro Mifune. Ran, his version of King Lear, was released in 1985."] }],
+    timeline: [{ date: "1910-03-23", title: "Born in Tokyo" }, { date: "1943", title: "Directs Sanshiro Sugata" }, { date: "1951", title: "Rashomon wins the Golden Lion" }, { date: "1954", title: "Releases Seven Samurai" }, { date: "1990", title: "Receives an honorary Academy Award" }, { date: "1998-09-06", title: "Dies in Tokyo" }],
+    works: [w(1950, "Rashomon", "Director, co-writer", "Film"), w(1952, "Ikiru", "Director, co-writer", "Film"), w(1954, "Seven Samurai", "Director, co-writer", "Film"), w(1961, "Yojimbo", "Director, co-writer", "Film"), w(1985, "Ran", "Director, co-writer", "Film")],
+    honours: [{ year: 1951, title: "Golden Lion, Venice, for Rashomon" }, { year: 1990, title: "Honorary Academy Award" }],
+    sources: [["Wikipedia", "Akira Kurosawa", "https://en.wikipedia.org/wiki/Akira_Kurosawa"]],
+  },
+  {
+    slug: "tim-berners-lee", name: "Tim Berners-Lee", aliases: ["Sir Tim Berners-Lee", "TimBL"], born: "1955-06-08",
+    birthplace: "London, England", role: "Computer scientist", professions: ["scientist", "engineer"], countries: ["GB"],
+    summary: "He proposed the World Wide Web in 1989 to help physicists share documents, then persuaded CERN to give it away.",
+    biography: [{ heading: "A proposal at CERN", text: ["Berners-Lee studied physics at Oxford and was working at CERN when he wrote his 1989 proposal for linking documents across a network. By the end of 1990 he had built the first web server, browser and website.", "CERN put the technology in the public domain in 1993. The next year he founded the World Wide Web Consortium to develop open standards."] }],
+    timeline: [{ date: "1955-06-08", title: "Born in London" }, { date: "1989-03", title: "Proposes the World Wide Web" }, { date: "1990-12", title: "First website running at CERN" }, { date: "1994", title: "Founds the World Wide Web Consortium" }, { date: "2004", title: "Knighted by Queen Elizabeth II" }, { date: "2017", title: "Receives the 2016 Turing Award" }],
+    works: [w(1999, "Weaving the Web", "Author", "Book")],
+    honours: [{ year: 2004, title: "Knight Commander, Order of the British Empire" }, { year: 2016, title: "ACM A. M. Turing Award" }],
+    sources: [["Wikipedia", "Tim Berners-Lee", "https://en.wikipedia.org/wiki/Tim_Berners-Lee"]],
+  },
+  {
+    slug: "virat-kohli", name: "Virat Kohli", localName: { text: "विराट कोहली", lang: "hi" }, aliases: ["King Kohli", "Chikoo"], born: "1988-11-05",
+    birthplace: "Delhi, India", role: "Cricketer and former India captain", professions: ["athlete"], countries: ["IN"],
+    summary: "The right-handed batter who captained India in every format, and passed Sachin Tendulkar’s record for centuries in one-day internationals.",
+    biography: [
+      { heading: "From Delhi to the World Cup", text: ["Kohli grew up in Delhi and led India to the Under-19 World Cup title in 2008. He made his one-day international debut later that year, and was part of the side that won the World Cup at home in 2011.", "He took over as Test captain during the 2014–15 tour of Australia, and four years later led India to its first Test series win there."] },
+      { heading: "Records and later career", text: ["He is the only Indian batter to have been ranked number one in Tests, one-day internationals and T20 internationals. At the 2023 World Cup he scored his 50th one-day international century, passing Sachin Tendulkar’s record.", "He was player of the match in the 2024 T20 World Cup final, then retired from that format. He retired from Test cricket in May 2025."] },
+    ],
+    timeline: [
+      { date: "1988-11-05", title: "Born in Delhi" }, { date: "2008", title: "Captains India to the Under-19 World Cup" }, { date: "2011-04-02", title: "Wins the Cricket World Cup" }, { date: "2018", title: "Receives the Khel Ratna Award" },
+      { date: "2023-11-15", title: "Scores his 50th one-day international century" }, { date: "2024-06-29", title: "Wins the T20 World Cup and retires from the format" }, { date: "2025-05-12", title: "Retires from Test cricket" },
+    ],
+    honours: [{ year: 2013, title: "Arjuna Award" }, { year: 2017, title: "Padma Shri" }, { year: 2018, title: "Khel Ratna Award" }, { year: 2020, title: "ICC Men’s Cricketer of the Decade" }],
+    sources: [["Wikipedia", "Virat Kohli", "https://en.wikipedia.org/wiki/Virat_Kohli"]],
+  },
+];
+
+const portraits = credits as Record<string, Person["portrait"]>;
+const PREPARED = "2026-12-28";
+
+export const people: Person[] = drafts.map((d, i) => ({
+  positions: [], works: [], honours: [], focal: "50% 20%",
+  ...d,
+  id: `wb-${String(i + 1).padStart(4, "0")}`,
+  portrait: portraits[d.slug] ?? null,
+  sources: d.sources.map(([publisher, title, url]) => ({ publisher, title, url, accessed: PREPARED })),
+  updated: PREPARED,
+}));
